@@ -1,0 +1,21 @@
+{
+  "v": 4,
+  "createdOnFiles": {"v": 1, "at": "2026-10-25T12:00:00Z"},
+  "lists": "css",
+  "title": "Understanding Introspection from the Inside",
+  "order": ["cover", "background", "claims", "d1", "replication", "formats", "novel", "d2", "das-method", "das-own", "das-cross", "self-own", "self-cross", "d3", "base-reads", "char-vs-self", "stated", "d4", "ablation", "probe", "gradient", "d5", "timeline-a", "timeline-b", "starvation", "timeline-c", "conclusion", "open"],
+  "sections": {
+    "intro": {"description": "The setting from Atkinson et al. (2026) and the four claims.", "start": "cover"},
+    "behavior": {"description": "Replication, and how far the behavioral results generalize.", "start": "d1"},
+    "shared": {"description": "The faithful model has one shared representation; the unfaithful model does not.", "start": "d2"},
+    "base": {"description": "That representation is the base model's own preference slot, repurposed.", "start": "d3"},
+    "shortcut": {"description": "The early checkpoint's late-layer, final-token shortcut.", "start": "d4"},
+    "timeline": {"description": "How training moves from the shortcut to the shared representation.", "start": "d5"},
+    "wrap": {"description": "The full story and what is left to test.", "start": "conclusion"}
+  },
+  "faces": {
+    "source-serif-4": {"family": "Source Serif 4", "href": "https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400..700&display=swap"},
+    "ibm-plex-sans": {"family": "IBM Plex Sans", "href": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&display=swap"}
+  },
+  "designSystems": []
+}

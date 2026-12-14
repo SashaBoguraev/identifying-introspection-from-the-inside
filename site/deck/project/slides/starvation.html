@@ -1,0 +1,13 @@
+<section id="starvation" data-transition="fade" style="background:#fbfaf7;color:#1c2230;font-family:'IBM Plex Sans', Arial, sans-serif;padding:96px 128px 160px;display:flex;flex-direction:column;gap:24px">
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:56px;font-weight:600;line-height:1.1;color:#1c2230">Each route starves the other of gradient</h2>
+<img src="/_blob/441d78cd7b8a231271d40ecce13626fb" alt="" style="position:absolute;left:128px;top:372px;width:1664px;height:548px;object-fit:contain">
+<img src="/_blob/befd87af6523b161b30ec6227d121502" alt="" data-build-in="fade order 1" style="position:absolute;left:128px;top:372px;width:1664px;height:548px;object-fit:contain">
+<img src="/_blob/15c53d3b833e865c1e78686f6c95d4e2" alt="Two panels over training steps, log scale: the slot's gradient with the late half removed, and the late half's gradient with the early half removed, each divided by its value under the full adapter, with the loss-factor ratio dashed." data-build-in="fade order 2" style="position:absolute;left:128px;top:372px;width:1664px;height:548px;object-fit:contain">
+<ul style="position:absolute;left:128px;top:182px;width:1664px;font-size:28px;line-height:1.4;color:#4a5260"><li>If one route already produces the answer, it can take the training signal from the other</li></ul>
+<ul style="position:absolute;left:128px;top:228px;width:1664px;font-size:28px;line-height:1.4;color:#4a5260"><li>Compare gradients under the full adapter with gradients when one half is removed</li></ul>
+<ul data-build-in="fade order 1" style="position:absolute;left:128px;top:274px;width:1664px;font-size:28px;line-height:1.4;color:#4a5260"><li>Early on, little gradient reaches the upstream slot: most goes to the late layers</li></ul>
+<ul data-build-in="fade order 2" style="position:absolute;left:128px;top:320px;width:1664px;font-size:28px;line-height:1.4;color:#4a5260"><li>Around step 1000 this flips: gradient flows into the slot, and the late half is starved</li></ul>
+<p style="position:absolute;left:128px;bottom:64px;width:1300px;font-size:24px;color:#6b7280">Removed ÷ full adapter · dashed: loss factor 1 − p(correct) · 32 characters × 16 pairs</p>
+<p style="position:absolute;right:128px;bottom:64px;width:200px;text-align:right;font-size:24px;color:#6b7280">25</p>
+<aside>Slot = the late checkpoint's rank-8 decision subspace at layer 42, at the attribute names. A gradient ratio well above the loss-factor ratio means one half was taking the other's gradient.</aside>
+</section>

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>{{title}}</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a paper column with a right margin for sidenotes; figures span column + margin, `wide` ones more. */
+:root {
+  --surface: #fcfcfb;
+  --surface-2: #f3f2ee;
+  --ink: #0b0b0b;
+  --ink-2: #52514e;
+  --ink-3: #8a8984;
+  --grid: #e4e3df;
+  --accent: #1f63b5;
+  --mark: #e6e0fa;
+  --font-body: Palatino, "Palatino Linotype", "Book Antiqua", "TeX Gyre Pagella", P052, "Source Serif 4", Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --text: 40rem;
+  --margin: 15rem;
+  --gap: 2.5rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --surface: #151514; --surface-2: #1f1f1d; --ink: #ecebe6; --ink-2: #b4b3ad; --ink-3: #858480;
+    --grid: #34332f; --accent: #7fb2f0; --mark: #3b3266; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --surface: #151514; --surface-2: #1f1f1d; --ink: #ecebe6; --ink-2: #b4b3ad; --ink-3: #858480;
+  --grid: #34332f; --accent: #7fb2f0; --mark: #3b3266; color-scheme: dark;
+}
+
+body {
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 3.5rem 6rem;
+  -webkit-font-smoothing: antialiased;
+}
+
+.article {
+  display: grid;
+  grid-template-columns: [page-start text-start] minmax(0, 1fr) [text-end page-end wide-end];
+  row-gap: 0;
+  max-width: var(--text);
+  margin-inline: auto;
+}
+@media (min-width: 1120px) {
+  .article {
+    max-width: none;
+    grid-template-columns:
+      [wide-start] minmax(0, 1fr)
+      [page-start text-start] var(--text)
+      [text-end] var(--gap) var(--margin)
+      [page-end] minmax(0, 1fr) [wide-end];
+  }
+}
+.article > * { grid-column: text; min-width: 0; }
+.article > .l-page { grid-column: page; }
+.article > .l-wide { grid-column: wide; max-width: 76rem; width: 100%; justify-self: center; }
+@media (max-width: 1119px) { .article > .l-wide { grid-column: page; } }
+
+/* Title block */
+.front { padding-bottom: 2rem; margin-bottom: 2.5rem; border-bottom: 1px solid var(--grid); display: grid; gap: 0.9rem; }
+.status { font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); }
+h1 { font-size: clamp(2rem, 1.3rem + 2.6vw, 2.9rem); line-height: 1.12; font-weight: 400; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+.subtitle { font-size: 1.3rem; font-style: italic; color: var(--ink-2); margin: 0; text-wrap: balance; }
+.byline { display: flex; flex-wrap: wrap; gap: 0.4rem 2rem; font-size: 0.98rem; margin-top: 0.4rem; }
+.byline .author { display: grid; }
+.byline .aff { color: var(--ink-2); font-size: 0.88rem; }
+.date { color: var(--ink-2); font-size: 0.92rem; font-variant-numeric: tabular-nums; }
+
+.toc { font-size: 0.95rem; margin-bottom: 2.5rem; }
+.toc summary { cursor: pointer; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-2); }
+.toc ol { margin: 0.6rem 0 0; padding-left: 1.4rem; display: grid; gap: 0.15rem; }
+.toc a { color: var(--ink); text-decoration: none; }
+.toc a:hover { color: var(--accent); }
+
+/* Prose */
+.article p, .article ul, .article ol, .article table, .article blockquote { margin: 0 0 1.15rem; }
+.article li + li { margin-top: 0.3rem; }
+h2 { font-size: 1.6rem; font-weight: 400; line-height: 1.25; margin: 3rem 0 1rem; text-wrap: balance; }
+h3 { font-size: 1.2rem; font-weight: 600; line-height: 1.3; margin: 2.2rem 0 0.7rem; text-wrap: balance; }
+h4 { font-size: 1rem; font-weight: 600; margin: 1.6rem 0 0.5rem; }
+h2[id], h3[id] { scroll-margin-top: 1.5rem; }
+a { color: var(--accent); text-underline-offset: 0.15em; text-decoration-thickness: 1px; }
+a:focus-visible, summary:focus-visible, label:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+strong { font-weight: 600; }
+mark { background: var(--mark); color: inherit; padding: 0 0.15em; border-radius: 2px; }
+mark.yellow { background: #fbeea0; }
+:root[data-theme="dark"] mark.yellow { background: #5c4d0a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) mark.yellow { background: #5c4d0a; } }
+hr { border: 0; border-top: 1px solid var(--grid); margin: 2.5rem 0; }
+blockquote { margin-inline: 0; padding-left: 1.2rem; border-left: 1px solid var(--grid); color: var(--ink-2); }
+code { font-family: var(--font-mono); font-size: 0.84em; background: var(--surface-2); padding: 0.08em 0.3em; border-radius: 3px; }
+pre { margin: 0 0 1.4rem; padding: 0.9rem 1.1rem; background: var(--surface-2); border-radius: 4px; overflow-x: auto; line-height: 1.5; }
+pre code { background: none; padding: 0; font-size: 0.82rem; }
+.table-wrap { overflow-x: auto; margin: 0 0 1.4rem; }
+table { border-collapse: collapse; font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+th, td { padding: 0.35rem 0.9rem 0.35rem 0; text-align: left; border-bottom: 1px solid var(--grid); }
+th { font-weight: 600; border-bottom-color: var(--ink-3); }
+.math-display { overflow-x: auto; margin: 0 0 1.2rem; }
+
+/* Figures */
+figure { margin: 1.4rem 0 2.4rem; }
+.plot-scroll { overflow-x: auto; }
+.plot { width: 100%; }
+.article img { max-width: 100%; height: auto; }
+/* Image figures: centered on the text column, wider images overflow it evenly, never past the screen's gutters. */
+.fig-image { display: block; border-radius: 2px; position: relative; left: 50%; transform: translateX(-50%); max-width: 100%; }
+@media (min-width: 1120px) {
+  .image-fig .fig-image { max-width: min(calc(var(--text) + var(--gap) + var(--margin)), calc(100vw - var(--gap) - var(--margin) - 48px)); }
+  .image-fig.wide .fig-image { max-width: min(76rem, calc(100vw - var(--gap) - var(--margin) - 48px)); }
+  .image-fig.narrow .fig-image { max-width: 100%; }
+}
+/* Default Plotly figures: centered on the text column like images, as wide as the text plus the sidenote margin. */
+@media (min-width: 1120px) {
+  .plot-fig .plot-scroll { width: calc(var(--text) + var(--gap) + var(--margin)); margin-left: calc((var(--gap) + var(--margin)) / -2); }
+}
+figcaption { font-size: 0.92rem; line-height: 1.5; color: var(--ink-2); margin-top: 0.6rem; max-width: var(--text); }
+figcaption p { margin: 0 0 0.5rem; }
+figcaption .fig-label { color: var(--ink); font-weight: 600; }
+.fig-missing { padding: 2rem; border: 1px dashed var(--ink-3); color: var(--ink-2); font-size: 0.95rem; }
+.xref { white-space: nowrap; }
+
+/* Citations and references */
+.cite a, a.cite { text-decoration: none; }
+.cite a:hover, a.cite:hover { text-decoration: underline; }
+.cite-missing { color: var(--ink-3); font-family: var(--font-mono); font-size: 0.8em; }
+.references ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.7rem; font-size: 0.95rem; line-height: 1.5; }
+.references li { padding-left: 1.5rem; text-indent: -1.5rem; overflow-wrap: anywhere; }
+.references li:target { background: var(--mark); }
+.references a { color: var(--ink); text-decoration-color: var(--ink-3); }
+
+/* Chat transcripts */
+.chat { margin: 0.4rem 0 1.6rem; display: grid; gap: 0.15rem; font-size: 1rem; }
+.turn { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 1rem; padding: 0.55rem 0.9rem; border-radius: 4px; }
+.turn.assistant { background: var(--surface-2); }
+.turn .who { font-size: 0.74rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); padding-top: 0.25rem; }
+.turn .said { min-width: 0; overflow-wrap: anywhere; }
+.turn .said p { margin: 0 0 0.5rem; }
+.turn .said p:last-child { margin-bottom: 0; }
+@media (max-width: 520px) { .turn { grid-template-columns: minmax(0, 1fr); gap: 0.1rem; } }
+
+/* Notes */
+.note { margin: 0.4rem 0 1.6rem; padding: 0.9rem 1.1rem; background: var(--surface-2); border-radius: 4px; font-size: 0.98rem; }
+.note > :last-child { margin-bottom: 0; }
+.note-label { font-size: 0.74rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 0.3rem; }
+
+/* Sidenotes: in the right margin on wide screens, tap-to-open below the line otherwise */
+.sn-toggle { position: absolute; opacity: 0; pointer-events: none; }
+.sn-ref { color: var(--accent); cursor: pointer; font-size: 0.72em; vertical-align: super; line-height: 0; padding: 0 0.1em; font-variant-numeric: tabular-nums; }
+.sn-body { display: none; font-size: 0.86rem; line-height: 1.45; color: var(--ink-2); }
+.sn-toggle:checked + .sn-body { display: block; margin: 0.5rem 0 0.7rem; padding-left: 0.9rem; border-left: 1px solid var(--grid); }
+.sn-num { font-variant-numeric: tabular-nums; color: var(--ink); margin-right: 0.3em; }
+@media (min-width: 1120px) {
+  .sn-ref { cursor: default; }
+  /* Positioned in the margin at the line that references it, out of the flow, so a long note never lengthens its
+     paragraph (a float would: each paragraph is a grid item and contains its floats). */
+  .article p, .article li, .article blockquote { position: relative; }
+  .sn-body, .sn-toggle:checked + .sn-body {
+    display: block; position: absolute; right: calc(-1 * (var(--margin) + var(--gap))); width: var(--margin);
+    margin: 0.3rem 0 0; padding: 0; border: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+
+<main class="article">
+  <header class="front">
+    <div class="status">Private draft · {{updated}}</div>
+    <h1>{{title}}</h1>
+    {{subtitle}}
+    {{byline}}
+  </header>
+  {{toc}}
+  {{content}}
+</main>
+
+<script type="application/json" id="figure-data">{{figures}}</script>
+<script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@4.1.1/plotly.min.js"></script>
+{{mathjax}}
+<script>
+(() => {
+  const FIGS = JSON.parse(document.getElementById("figure-data").textContent);
+  const root = document.documentElement;
+  // Colors baked into the notebook's "deft" Plotly template, mapped to page tokens so figures follow the theme.
+  const REMAP = { "#fcfcfb": "--surface", "#ffffff": "--surface", "white": "--surface", "#0b0b0b": "--ink",
+                  "#52514e": "--ink-2", "#e4e3df": "--grid" };
+
+  function tokens() {
+    const cs = getComputedStyle(root), out = {};
+    for (const [k, v] of Object.entries(REMAP)) out[k] = cs.getPropertyValue(v).trim();
+    out.font = cs.getPropertyValue("--font-body").trim();
+    return out;
+  }
+  function recolor(node, t) {
+    if (typeof node === "string") { const k = node.toLowerCase(); return k in t ? t[k] : node; }
+    if (Array.isArray(node)) return node.map((x) => recolor(x, t));
+    if (node && typeof node === "object") {
+      const out = {};
+      for (const [k, v] of Object.entries(node)) out[k] = k === "family" ? t.font : recolor(v, t);
+      return out;
+    }
+    return node;
+  }
+  const CONFIG = { responsive: true, displaylogo: false, displayModeBar: "hover",
+                   modeBarButtonsToRemove: ["toImage", "lasso2d", "select2d", "autoScale2d"] };
+
+  function draw(el) {
+    const fig = FIGS[el.dataset.fig];
+    if (!fig || !window.Plotly) return;
+    const t = tokens();
+    const layout = recolor(fig.layout || {}, t);
+    layout.paper_bgcolor = "rgba(0,0,0,0)";
+    layout.plot_bgcolor = "rgba(0,0,0,0)";
+    layout.autosize = true;
+    delete layout.width;
+    // Multi-panel figures keep a readable width on phones and scroll sideways inside their own box.
+    const panels = Object.keys(layout).filter((k) => /^xaxis\d*$/.test(k)).length;
+    el.style.minWidth = panels >= 3 ? "760px" : panels === 2 ? "600px" : "";
+    Plotly.react(el, recolor(fig.data, t), layout, CONFIG);
+  }
+  const plots = [...document.querySelectorAll(".plot[data-fig]")];
+  const drawAll = () => plots.forEach(draw);
+  drawAll();
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", drawAll);
+  new MutationObserver(drawAll).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+})();
+</script>
+{{livereload}}

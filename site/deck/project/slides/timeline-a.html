@@ -1,0 +1,11 @@
+<section id="timeline-a" data-transition="fade" style="background:#fbfaf7;color:#1c2230;font-family:'IBM Plex Sans', Arial, sans-serif;padding:96px 128px 160px;display:flex;flex-direction:column;gap:24px">
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:56px;font-weight:600;line-height:1.1;color:#1c2230">First, cancel the base model’s preferences</h2>
+<img src="/_blob/3cec7ea2c6dc2de0b4cb419fd5c96e49" alt="" style="position:absolute;left:128px;top:372px;width:1664px;height:548px;object-fit:contain">
+<img src="/_blob/d2e6435caf265cbd68df198d3ed98beb" alt="Line chart over training steps: within-character correlation between each half's change to the logit difference and the base model's own logit difference, for the early and late halves." data-build-in="fade order 1" style="position:absolute;left:128px;top:372px;width:1664px;height:548px;object-fit:contain">
+<ul style="position:absolute;left:128px;top:182px;width:1664px;font-size:28px;line-height:1.4;color:#4a5260"><li>Correlate each half’s change to the A/B logit difference with the base model’s own</li></ul>
+<ul style="position:absolute;left:128px;top:228px;width:1664px;font-size:28px;line-height:1.4;color:#4a5260"><li>−1 means the half exactly mirrors the base model’s preference, cancelling it</li></ul>
+<ul data-build-in="fade order 1" style="position:absolute;left:128px;top:274px;width:1664px;font-size:28px;line-height:1.4;color:#4a5260"><li>Until ~step 500 the adapter is perfectly anti-correlated with the base model</li></ul>
+<ul data-build-in="fade order 1" style="position:absolute;left:128px;top:320px;width:1664px;font-size:28px;line-height:1.4;color:#4a5260"><li>Only then does it start adding the character’s preferences</li></ul>
+<p style="position:absolute;left:128px;bottom:64px;width:1300px;font-size:24px;color:#6b7280">16 trained characters × 32 option pairs, mean ± SE</p>
+<p style="position:absolute;right:128px;bottom:64px;width:200px;text-align:right;font-size:24px;color:#6b7280">23</p>
+</section>

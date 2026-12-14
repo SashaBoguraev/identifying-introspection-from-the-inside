@@ -1,0 +1,11 @@
+<section id="ablation" data-transition="fade" style="background:#fbfaf7;color:#1c2230;font-family:'IBM Plex Sans', Arial, sans-serif;padding:96px 128px 160px;display:flex;flex-direction:column;gap:24px">
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:56px;font-weight:600;line-height:1.1;color:#1c2230">Where the decision is computed</h2>
+<img src="/_blob/418ad7b8b0ad3ff70797fb34dac7cc44" alt="" style="position:absolute;left:128px;top:372px;width:1664px;height:548px;object-fit:contain">
+<img src="/_blob/184c3f468cfa77f0d5a16136c836e057" alt="" data-build-in="fade order 1" style="position:absolute;left:128px;top:372px;width:1664px;height:548px;object-fit:contain">
+<img src="/_blob/18a1e3eb263f160a699dbdd85e436cc7" alt="Two panels by layer L: decisions with the adapter kept only in layers up to L, and only in layers above L, for dr-3000 and dr-1000, with full-adapter references." data-build-in="fade order 2" style="position:absolute;left:128px;top:372px;width:1664px;height:548px;object-fit:contain">
+<ul style="position:absolute;left:128px;top:182px;width:1664px;font-size:28px;line-height:1.4;color:#4a5260"><li>Keep the adapter only in layers ≤ L or only in layers &gt; L; zeroed layers act like the base model</li></ul>
+<ul data-build-in="fade order 1" style="position:absolute;left:128px;top:228px;width:1664px;font-size:28px;line-height:1.4;color:#4a5260"><li><span style="color:#0e7a52"><b>dr-3000</b></span> writes its decision early, in layers before the shared representation</li></ul>
+<ul data-build-in="fade order 2" style="position:absolute;left:128px;top:274px;width:1664px;font-size:28px;line-height:1.4;color:#4a5260"><li><span style="color:#c4501a"><b>dr-1000</b></span> decides only in late layers: a late shortcut, as the original paper also found</li></ul>
+<p style="position:absolute;left:128px;bottom:64px;width:1300px;font-size:24px;color:#6b7280">corr(p̂, p) · mean ± SE over characters (8 left, 32 right)</p>
+<p style="position:absolute;right:128px;bottom:64px;width:200px;text-align:right;font-size:24px;color:#6b7280">19</p>
+</section>

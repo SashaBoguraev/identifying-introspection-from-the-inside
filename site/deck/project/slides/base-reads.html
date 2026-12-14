@@ -1,0 +1,13 @@
+<section id="base-reads" data-transition="fade" style="background:#fbfaf7;color:#1c2230;font-family:'IBM Plex Sans', Arial, sans-serif;padding:96px 128px 160px;display:flex;flex-direction:column;gap:32px">
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:56px;font-weight:600;line-height:1.1;color:#1c2230">The base model already reads the subspace</h2>
+<img src="/_blob/4a49a2210a60fbf46e9187f8bffdf9c1" alt="" style="position:absolute;left:128px;top:200px;width:1120px;height:720px;object-fit:contain">
+<img src="/_blob/54408e0672553ee683cd11e2d92d9971" alt="" data-build-in="fade order 1" style="position:absolute;left:128px;top:200px;width:1120px;height:720px;object-fit:contain">
+<img src="/_blob/c92d515a0834988c29752134711b42d9" alt="Four panels by layer: the plain base model's self-decisions against the late checkpoint's, and its self-reports against its own unpatched reports, with the late checkpoint's decision or report subspace swapped in." data-build-in="fade order 2" style="position:absolute;left:128px;top:200px;width:1120px;height:720px;object-fit:contain">
+<ul style="position:absolute;left:1296px;top:200px;width:496px;font-size:28px;line-height:1.4;color:#4a5260"><li>Hypothesis: it is the representation behind the base model’s own weakly faithful self-reports</li></ul>
+<ul style="position:absolute;left:1296px;top:390px;width:496px;font-size:28px;line-height:1.4;color:#4a5260"><li>Test: swap the late checkpoint’s content into the <b>plain base model</b> on self prompts, in the unchanged character subspaces</li></ul>
+<ul data-build-in="fade order 1" style="position:absolute;left:1296px;top:620px;width:496px;font-size:28px;line-height:1.4;color:#4a5260"><li>Self-decisions move toward the late checkpoint’s</li></ul>
+<ul data-build-in="fade order 2" style="position:absolute;left:1296px;top:730px;width:496px;font-size:28px;line-height:1.4;color:#4a5260"><li>Reports lift by ~0.1–0.15, as much as the whole stream; they start at 0.5–0.6</li></ul>
+<p style="position:absolute;left:128px;bottom:64px;width:1300px;font-size:24px;color:#6b7280">Rank 8 · 24 held-out novel scenarios, mean ± SE</p>
+<p style="position:absolute;right:128px;bottom:64px;width:200px;text-align:right;font-size:24px;color:#6b7280">15</p>
+<aside>Both subspaces work: the decision subspace across all layers, the report subspace up to ~45, mirroring the cross-context results. The dissociation is because the base model's decisions are a noisier readout of its preferences than its reports (own decisions vs reports agree 0.63; the two models' reports agree 0.58 on 30 novel scenarios, decisions only 0.39).</aside>
+</section>

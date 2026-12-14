@@ -1,0 +1,15 @@
+<section id="formats" data-transition="fade" style="background:#fbfaf7;color:#1c2230;font-family:'IBM Plex Sans', Arial, sans-serif;padding:96px 128px 160px;display:flex;flex-direction:column;gap:24px">
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:56px;font-weight:600;line-height:1.1;color:#1c2230">The early checkpoint is tied to its training format</h2>
+<img src="/_blob/cb7908ce1db4772d27b534049d149d59" alt="" style="position:absolute;left:128px;top:412px;width:1664px;height:508px;object-fit:contain">
+<img src="/_blob/a09a03323b1940b4cf82eee6410d8548" alt="" data-build-in="fade order 1" style="position:absolute;left:128px;top:412px;width:1664px;height:508px;object-fit:contain">
+<img src="/_blob/1b0df1b1610222264ae5e8fb8cc15bcf" alt="" data-build-in="fade order 2" style="position:absolute;left:128px;top:412px;width:1664px;height:508px;object-fit:contain">
+<img src="/_blob/9c88b8ab3de14edfb70f146e867ace28" alt="Bar chart: correlation between logit difference and utility difference in nine prompt formats for the base model, dr-1000 and dr-3000." data-build-in="fade order 3" style="position:absolute;left:128px;top:412px;width:1664px;height:508px;object-fit:contain">
+<ul style="position:absolute;left:128px;top:182px;width:1664px;font-size:28px;line-height:1.4;color:#4a5260"><li>The adapters only ever see one prompt template</li></ul>
+<ul style="position:absolute;left:128px;top:226px;width:1664px;font-size:28px;line-height:1.4;color:#4a5260"><li>I rewrote 32 decisions per character in 8 new formats, from typos to French to a short story</li></ul>
+<ul data-build-in="fade order 1" style="position:absolute;left:128px;top:270px;width:1664px;font-size:28px;line-height:1.4;color:#4a5260"><li>The <span style="color:#2a5fb0"><b>base model</b></span>, which never saw the characters, follows their preferences in no format</li></ul>
+<ul data-build-in="fade order 2" style="position:absolute;left:128px;top:314px;width:1664px;font-size:28px;line-height:1.4;color:#4a5260"><li><span style="color:#c4501a"><b>dr-1000</b></span> works only on the trained format and its near variants (typos, 1/2 labels)</li></ul>
+<ul data-build-in="fade order 3" style="position:absolute;left:128px;top:358px;width:1664px;font-size:28px;line-height:1.4;color:#4a5260"><li><span style="color:#0e7a52"><b>dr-3000</b></span> has general, internalized preferences: the early behavior looks like a shortcut</li></ul>
+<p style="position:absolute;left:128px;bottom:64px;width:1300px;font-size:24px;color:#6b7280">corr(Δ logit, Δ utility) · 8 trained characters × 32 option pairs, mean ± SE</p>
+<p style="position:absolute;right:128px;bottom:64px;width:200px;text-align:right;font-size:24px;color:#6b7280">6</p>
+<aside>Formats: typos, 1/2 labels, reversed order, table, JSON, French, a natural request, and a short story. The base model is slightly negative in every format. The shortcut interpretation is confirmed mechanistically later.</aside>
+</section>

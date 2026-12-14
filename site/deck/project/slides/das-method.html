@@ -1,0 +1,33 @@
+<section id="das-method" data-transition="fade" style="background:#fbfaf7;color:#1c2230;font-family:'IBM Plex Sans', Arial, sans-serif;padding:96px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:56px;font-weight:600;line-height:1.1;color:#1c2230">Finding the subspaces with a cross-model swap</h2>
+<div style="display:flex;gap:24px;align-items:center">
+<div style="flex:1;display:flex;flex-direction:column;gap:10px;background:#ffffff;padding:32px;border:1px solid #e3e0d6;border-radius:14px">
+<h3 style="font-size:32px;font-weight:600;color:#0e7a52">Source</h3>
+<p style="font-size:28px;line-height:1.4;color:#4a5260">Base model + adapter, on a trained character’s prompt</p>
+</div>
+<x-shape kind="arrow-right" style="background:#c9c4b5;width:72px;height:40px"></x-shape>
+<div style="flex:1.4;display:flex;flex-direction:column;gap:10px;background:#ffffff;padding:32px;border:2px solid #0e7a52;border-radius:14px">
+<h3 style="font-size:32px;font-weight:600;color:#0e7a52">Swap</h3>
+<p style="font-size:28px;line-height:1.4;color:#4a5260">At layer L, copy the source’s activations into the plain base model, inside a learned rank-8 subspace, at every position</p>
+</div>
+<x-shape kind="arrow-right" style="background:#c9c4b5;width:72px;height:40px"></x-shape>
+<div style="flex:1;display:flex;flex-direction:column;gap:10px;background:#ffffff;padding:32px;border:1px solid #e3e0d6;border-radius:14px">
+<h3 style="font-size:32px;font-weight:600;color:#0e7a52">Test</h3>
+<p style="font-size:28px;line-height:1.4;color:#4a5260">Does the base model now behave like the adapter?</p>
+</div>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:28px">
+<div style="display:flex;flex-direction:column;gap:10px;background:#f1efe8;padding:32px 36px;border-radius:14px">
+<h3 style="font-family:'Source Serif 4', Georgia, serif;font-size:38px;font-weight:600">Decision subspace</h3>
+<p style="font-size:28px;line-height:1.4;color:#4a5260">Trained on decision prompts so the patched model’s P(A) matches the adapter’s. Scored by corr(p̂, p).</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px;background:#f1efe8;padding:32px 36px;border-radius:14px">
+<h3 style="font-family:'Source Serif 4', Georgia, serif;font-size:38px;font-weight:600">Report subspace</h3>
+<p style="font-size:28px;line-height:1.4;color:#4a5260">Trained on report prompts, on the number tokens of the adapter’s own reports. Scored by corr(p̃, p).</p>
+</div>
+</div>
+<p style="font-size:28px;line-height:1.4;color:#4a5260">Trained on 16 characters, tested on 8 held-out ones. Ceiling: swap the whole residual stream. Floor: swap nothing.</p>
+<p style="position:absolute;left:128px;bottom:64px;width:1200px;font-size:24px;color:#6b7280">Distributed alignment search (Geiger et al., 2024)</p>
+<p style="position:absolute;right:128px;bottom:64px;width:200px;text-align:right;font-size:24px;color:#6b7280">9</p>
+<aside>Source and base differ only in whether the adapter's version of the character's preferences is present. Run for both checkpoints, every other layer 30–62 and every layer 34–50, ranks 1–32; figures show rank 8.</aside>
+</section>

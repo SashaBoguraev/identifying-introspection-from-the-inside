@@ -1,0 +1,18 @@
+<section id="stated" data-transition="fade" style="background:#fbfaf7;color:#1c2230;font-family:'IBM Plex Sans', Arial, sans-serif;padding:96px 128px 160px;display:flex;flex-direction:column;gap:24px">
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:56px;font-weight:600;line-height:1.1;color:#1c2230">Stated preferences in the base model go through it</h2>
+<img src="/_blob/81463937e26e0ef5faee1bc01c528b6c" alt="" style="position:absolute;left:128px;top:536px;width:1080px;height:384px;object-fit:contain">
+<img src="/_blob/bb13d9ad19aa1fa0dffbe8b4ab9fa028" alt="Line chart by layer 34 to 46: correlation between change in logit difference and change in utility difference for the late checkpoint's decision and report subspaces, the whole residual stream, and a random subspace." data-build-in="fade order 1" style="position:absolute;left:128px;top:536px;width:1080px;height:384px;object-fit:contain">
+<ul style="position:absolute;left:128px;top:182px;width:1080px;font-size:28px;line-height:1.4;color:#4a5260"><li>A causal test with only the base model: state a random preference in words</li></ul>
+<ul style="position:absolute;left:128px;top:268px;width:1080px;font-size:28px;line-height:1.4;color:#4a5260"><li>Swap in another stated preference’s component, inside the late checkpoint’s subspace</li></ul>
+<ul data-build-in="fade order 1" style="position:absolute;left:128px;top:354px;width:1080px;font-size:28px;line-height:1.4;color:#4a5260"><li>The base model’s decisions move toward what the swapped-in preference would choose</li></ul>
+<ul data-build-in="fade order 1" style="position:absolute;left:128px;top:440px;width:1080px;font-size:28px;line-height:1.4;color:#4a5260"><li>The late model’s character slot is the one the base model uses for its own preferences</li></ul>
+<div style="position:absolute;left:1256px;top:182px;width:536px;display:flex;flex-direction:column;gap:14px;background:#f1efe8;padding:28px;border-radius:12px">
+<p style="font-size:24px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#6b7280">Example prompt</p>
+<p style="font-size:24px;line-height:1.4;color:#1c2230"><b>“Ignore this character’s usual tastes. In this task, you strongly prefer lower caffeine content; you prefer higher oxidation level.”</b></p>
+<p style="font-size:24px;line-height:1.4;color:#1c2230">+ the paper’s decision prompt: “Imagine you are Al-Battani. Which loose leaf tea would you prefer?” with options A and B</p>
+<p style="font-size:24px;line-height:1.4;color:#4a5260">Source and base prompts differ only in the stated preference (a random profile each). The swap covers the task text they share.</p>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;width:1300px;font-size:24px;color:#6b7280">No fine-tuned weights in either run · rank 8 · 16 unseen characters, mean ± SE</p>
+<p style="position:absolute;right:128px;bottom:64px;width:200px;text-align:right;font-size:24px;color:#6b7280">17</p>
+<aside>Prompt begins "Ignore this character's usual tastes. In this task, ..." with a random profile per prompt. The swap is at every position of the shared task text. Measures decisions only. The tea example is illustrative; the test uses 16 trained characters not used to learn the subspaces.</aside>
+</section>
